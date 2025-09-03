@@ -1,0 +1,54 @@
+# Chess Engine Casley Enhanced Requirements
+
+# Core dependencies
+numpy>=1.21.0         # For advanced AI computations and neural networks
+pillow>=9.0.0         # For icon creation and image handling
+
+# Neural Network Dependencies
+torch>=2.0.0          # PyTorch for neural network implementation
+torchvision>=0.15.0   # Computer vision utilities for PyTorch
+
+# Web Framework Dependencies
+flask>=2.3.0          # Web framework for web-based UI
+flask-socketio>=5.3.0 # Real-time communication for multiplayer
+flask-cors>=4.0.0     # Cross-origin resource sharing
+python-socketio>=5.8.0 # Socket.IO client
+
+# Database Dependencies
+sqlalchemy>=2.0.0     # SQL toolkit and ORM
+alembic>=1.11.0       # Database migration tool
+
+# Additional Libraries
+chess>=1.10.0         # Python chess library for advanced features
+python-chess>=0.31.4  # Alternative chess library
+pandas>=1.5.0         # Data manipulation for training data
+scikit-learn>=1.2.0   # Machine learning utilities
+matplotlib>=3.6.0     # Plotting for training visualization
+seaborn>=0.12.0       # Statistical data visualization
+
+# GUI Dependencies
+tkinter              # Usually included with Python (desktop GUI)
+pygame>=2.1.0        # Alternative GUI framework
+
+# Networking and Communication
+requests>=2.28.0     # HTTP library for API calls
+websockets>=11.0.0   # WebSocket support
+
+# Data Processing
+python-dateutil>=2.8.0 # Date parsing utilities
+pytz>=2022.7         # Timezone handling
+
+# Development and Testing
+pytest>=7.0.0        # Testing framework
+black>=22.0.0        # Code formatting
+flake8>=4.0.0        # Linting
+mypy>=1.0.0          # Type checking
+
+# Optional: GPU Support (uncomment if you have CUDA)
+# torch[cuda]>=2.0.0  # PyTorch with CUDA support
+
+# Platform-specific notes:
+# - Ubuntu/Debian: sudo apt-get install python3-tk python3-dev
+# - macOS: Usually included with Python from python.org
+# - Windows: Usually included with Python installer
+# - For GPU support: Install CUDA toolkit and cuDNN first
