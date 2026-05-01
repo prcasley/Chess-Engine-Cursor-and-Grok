@@ -257,10 +257,12 @@ def interactive_menu():
         print("   4. 🧠 Train Neural Network")
         print("   5. 🧪 Run Tests")
         print("   6. ℹ️  System Information")
-        print("   7. 🚪 Exit")
+        print("   7. 🧩 Puzzle Trainer")
+        print("   8. 🧠 Player Profiling Demo")
+        print("   9. 🚪 Exit")
         
         try:
-            choice = input("\nEnter your choice (1-7): ").strip()
+            choice = input("\nEnter your choice (1-9): ").strip()
             
             if choice == '1':
                 launch_enhanced_gui()
@@ -278,10 +280,14 @@ def interactive_menu():
             elif choice == '6':
                 show_system_info()
             elif choice == '7':
+                launch_puzzle_trainer()
+            elif choice == '8':
+                run_player_profiling_demo()
+            elif choice == '9':
                 print("👋 Thank you for using Chess Engine Casley!")
                 break
             else:
-                print("❌ Invalid choice. Please enter 1-7.")
+                print("❌ Invalid choice. Please enter 1-9.")
                 
         except KeyboardInterrupt:
             print("\n👋 Thank you for using Chess Engine Casley!")
@@ -384,6 +390,39 @@ Examples:
     else:
         # No specific interface requested - show interactive menu
         interactive_menu()
+
+def launch_puzzle_trainer():
+    """Run a tiny built-in puzzle session."""
+    try:
+        from src.puzzle_system import PuzzleTrainer
+        trainer = PuzzleTrainer()
+        puzzle = trainer.get_random_puzzle()
+        print("\n🧩 Puzzle:", puzzle.prompt)
+        print("FEN:", puzzle.fen)
+        answer = input("Enter your move in UCI (example: e2e4): ").strip()
+        if trainer.check_solution(puzzle, [answer]):
+            print("✅ Correct!")
+        else:
+            print(f"❌ Not quite. Solution: {' '.join(puzzle.solution_uci)}")
+    except Exception as e:
+        print(f"❌ Puzzle trainer unavailable: {e}")
+
+
+def run_player_profiling_demo():
+    """Capture lightweight player behavior stats for adaptive play experiments."""
+    try:
+        from src.player_profiler import PlayerProfiler
+        profiler = PlayerProfiler()
+        pid = input("Player name/id: ").strip() or "guest"
+        length = int(input("Last game length (plies): ").strip() or "60")
+        blunders = float(input("Blunder rate (0-1): ").strip() or "0.15")
+        aggression = float(input("Aggressiveness (0-1): ").strip() or "0.5")
+        opening = input("Opening family (e.g., sicilian, london): ").strip() or "unknown"
+        profile = profiler.update_player(pid, length, blunders, aggression, opening)
+        print("✅ Updated profile:", profile)
+    except Exception as e:
+        print(f"❌ Player profiling unavailable: {e}")
+
 
 if __name__ == '__main__':
     try:
